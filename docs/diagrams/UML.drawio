@@ -1,0 +1,378 @@
+<mxfile host="Electron">
+    <diagram id="classes" name="Classes">
+        <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+            <root>
+                <mxCell id="0" />
+                <mxCell id="1" parent="0" />
+                <mxCell id="wiring" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;fontFamily=Courier New;" value="&lt;b&gt;main()&lt;/b&gt;: wiring only, not a component&lt;br&gt;1. config = ConfigLoader().load(path)&lt;br&gt;2. subscribe: faistream.subscribe(name) per camera&lt;br&gt;3. loop:&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;packets = detector.detect_latest()&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;for each packet:&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;tracker.update(packet)&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;runner.run(packet)" vertex="1">
+                    <mxGeometry x="2010" y="110" width="380" height="160" as="geometry" />
+                </mxCell>
+                <mxCell id="title1" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontStyle=1;" value="UML class diagram: first version" vertex="1">
+                    <mxGeometry x="40" y="20" width="600" height="30" as="geometry" />
+                </mxCell>
+                <mxCell id="legend1" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;" value="&lt;span style=&quot;background-color:#dae8fc;border:1px solid #6c8ebf;&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&amp;nbsp;DFD process (numbered as in DFD-refined)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;span style=&quot;background-color:#fff2cc;border:1px solid #d6b656;&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&amp;nbsp;DFD data store&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;span style=&quot;background-color:#ffffff;border:1px solid #6c8ebf;&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&amp;nbsp;class inside a DFD process&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;span style=&quot;background-color:#f5f5f5;border:1px solid #666666;&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&amp;nbsp;reused project or tool&lt;br&gt;Solid arrow: holds and calls &amp;nbsp;·&amp;nbsp; Diamond: owns &amp;nbsp;·&amp;nbsp; Dashed arrow: writes metrics / reads &amp;nbsp;·&amp;nbsp; Dashed arrow with hollow triangle: implements" vertex="1">
+                    <mxGeometry x="40" y="50" width="1100" height="40" as="geometry" />
+                </mxCell>
+                <mxCell id="detector" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=46;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;i&gt;«2.0 Detect Objects»&lt;/i&gt;&lt;br&gt;&lt;b&gt;ObjectDetector&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="560" y="360" width="330" height="159" as="geometry" />
+                </mxCell>
+                <mxCell id="detector-a" parent="detector" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="- subscribers: dict[camera_id, Subscriber]&lt;br&gt;- engine: InferenceEngine&lt;br&gt;- adapter: ModelAdapter&lt;br&gt;- metrics: MetricsStore" vertex="1">
+                    <mxGeometry y="46" width="330" height="78" as="geometry" />
+                </mxCell>
+                <mxCell id="detector-l" parent="detector" vertex="1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;html=1;">
+                    <mxGeometry y="124" width="330" height="8" as="geometry" />
+                </mxCell>
+                <mxCell id="detector-m" parent="detector" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="+ detect_latest(): list[FramePacket]" vertex="1">
+                    <mxGeometry y="132" width="330" height="27" as="geometry" />
+                </mxCell>
+                <mxCell id="tracker" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=46;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;i&gt;«3.0 Track Objects»&lt;/i&gt;&lt;br&gt;&lt;b&gt;ObjectTracker&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="1500" y="360" width="330" height="159" as="geometry" />
+                </mxCell>
+                <mxCell id="tracker-a" parent="tracker" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="- trackers: dict[camera_id, ByteTrack]&lt;br&gt;- epochs: dict[camera_id, int]&lt;br&gt;&lt;i&gt;new epoch: reset that camera's tracker&lt;/i&gt;&lt;br&gt;&lt;i&gt;camera without a tracker: track_id = None&lt;/i&gt;" vertex="1">
+                    <mxGeometry y="46" width="330" height="78" as="geometry" />
+                </mxCell>
+                <mxCell id="tracker-l" parent="tracker" vertex="1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;html=1;">
+                    <mxGeometry y="124" width="330" height="8" as="geometry" />
+                </mxCell>
+                <mxCell id="tracker-m" parent="tracker" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="+ update(packet: FramePacket): FramePacket" vertex="1">
+                    <mxGeometry y="132" width="330" height="27" as="geometry" />
+                </mxCell>
+                <mxCell id="runner" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=46;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;i&gt;«4.0 Run Use Cases»&lt;/i&gt;&lt;br&gt;&lt;b&gt;UseCaseRunner&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="2010" y="360" width="340" height="142" as="geometry" />
+                </mxCell>
+                <mxCell id="runner-a" parent="runner" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="- mappers: dict[camera_id, RegionMapper]&lt;br&gt;- use_cases: dict[camera_id, list[UseCase]]&lt;br&gt;- events: EventStore" vertex="1">
+                    <mxGeometry y="46" width="340" height="61" as="geometry" />
+                </mxCell>
+                <mxCell id="runner-l" parent="runner" vertex="1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;html=1;">
+                    <mxGeometry y="107" width="340" height="8" as="geometry" />
+                </mxCell>
+                <mxCell id="runner-m" parent="runner" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="+ run(packet: FramePacket)" vertex="1">
+                    <mxGeometry y="115" width="340" height="27" as="geometry" />
+                </mxCell>
+                <mxCell id="events" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=46;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;i&gt;«D3 Events &amp;amp; Aggregates»&lt;/i&gt;&lt;br&gt;&lt;b&gt;EventStore&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="2500" y="360" width="390" height="90" as="geometry" />
+                </mxCell>
+                <mxCell id="events-m" parent="events" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="+ write(events: list[Event])&lt;br&gt;+ query(camera_id, type, since, until): list[Event]" vertex="1">
+                    <mxGeometry y="46" width="390" height="44" as="geometry" />
+                </mxCell>
+                <mxCell id="dashboard" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=46;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;i&gt;«6.0 Present Analytics»&lt;/i&gt;&lt;br&gt;&lt;b&gt;AnalyticsDashboard&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="2960" y="360" width="200" height="73" as="geometry" />
+                </mxCell>
+                <mxCell id="dashboard-a" parent="dashboard" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="&lt;i&gt;separate app, reads D3&lt;/i&gt;" vertex="1">
+                    <mxGeometry y="46" width="200" height="27" as="geometry" />
+                </mxCell>
+                <mxCell id="metrics" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=46;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;i&gt;«D4 Metrics (Prometheus)»&lt;/i&gt;&lt;br&gt;&lt;b&gt;MetricsStore&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="1010" y="110" width="420" height="125" as="geometry" />
+                </mxCell>
+                <mxCell id="metrics-a" parent="metrics" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="&lt;i&gt;exposes CBS metrics at /metrics&lt;/i&gt;&lt;br&gt;&lt;i&gt;faistream exposes its own&lt;/i&gt;" vertex="1">
+                    <mxGeometry y="46" width="420" height="44" as="geometry" />
+                </mxCell>
+                <mxCell id="metrics-l" parent="metrics" vertex="1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;html=1;">
+                    <mxGeometry y="90" width="420" height="8" as="geometry" />
+                </mxCell>
+                <mxCell id="metrics-m" parent="metrics" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="+ record(name: str, value: float, camera_id: str | None)" vertex="1">
+                    <mxGeometry y="98" width="420" height="27" as="geometry" />
+                </mxCell>
+                <mxCell id="health" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=46;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;i&gt;«7.0 Monitor Health»&lt;/i&gt;&lt;br&gt;&lt;b&gt;Grafana&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="560" y="110" width="240" height="90" as="geometry" />
+                </mxCell>
+                <mxCell id="health-a" parent="health" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="&lt;i&gt;dashboards on Prometheus (D4)&lt;/i&gt;&lt;br&gt;&lt;i&gt;stream and inference metrics&lt;/i&gt;" vertex="1">
+                    <mxGeometry y="46" width="240" height="44" as="geometry" />
+                </mxCell>
+                <mxCell id="faistream" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=46;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;i&gt;«1.0 + D1, provided by faistream»&lt;/i&gt;&lt;br&gt;&lt;b&gt;faistream.Subscriber&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="40" y="360" width="320" height="142" as="geometry" />
+                </mxCell>
+                <mxCell id="faistream-a" parent="faistream" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="+ stats: Stats  &lt;i&gt;(received, skipped, fps)&lt;/i&gt;&lt;br&gt;&lt;i&gt;one per camera, newest frame only&lt;/i&gt;&lt;br&gt;&lt;i&gt;faistream exports stream metrics&lt;/i&gt;" vertex="1">
+                    <mxGeometry y="46" width="320" height="61" as="geometry" />
+                </mxCell>
+                <mxCell id="faistream-l" parent="faistream" vertex="1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;html=1;">
+                    <mxGeometry y="107" width="320" height="8" as="geometry" />
+                </mxCell>
+                <mxCell id="faistream-m" parent="faistream" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="+ recv(timeout): Frame" vertex="1">
+                    <mxGeometry y="115" width="320" height="27" as="geometry" />
+                </mxCell>
+                <mxCell id="engine" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=46;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#ffffff;strokeColor=#6c8ebf;" value="&lt;i&gt;«interface, part of 2.0»&lt;/i&gt;&lt;br&gt;&lt;b&gt;InferenceEngine&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="560" y="609" width="380" height="125" as="geometry" />
+                </mxCell>
+                <mxCell id="engine-a" parent="engine" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="&lt;i&gt;implementation depends on the deployment hardware&lt;/i&gt;" vertex="1">
+                    <mxGeometry y="46" width="380" height="27" as="geometry" />
+                </mxCell>
+                <mxCell id="engine-l" parent="engine" vertex="1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;html=1;">
+                    <mxGeometry y="73" width="380" height="8" as="geometry" />
+                </mxCell>
+                <mxCell id="engine-m" parent="engine" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="+ load(model_path: str)&lt;br&gt;+ run(batch: ndarray): list[ndarray]" vertex="1">
+                    <mxGeometry y="81" width="380" height="44" as="geometry" />
+                </mxCell>
+                <mxCell id="adapter" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=46;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#ffffff;strokeColor=#6c8ebf;" value="&lt;i&gt;«interface, part of 2.0»&lt;/i&gt;&lt;br&gt;&lt;b&gt;ModelAdapter&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="1010" y="609" width="400" height="90" as="geometry" />
+                </mxCell>
+                <mxCell id="adapter-m" parent="adapter" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="+ preprocess(frames: list[Frame]): ndarray&lt;br&gt;+ postprocess(outputs, frames): list[list[Detection]]" vertex="1">
+                    <mxGeometry y="46" width="400" height="44" as="geometry" />
+                </mxCell>
+                <mxCell id="yolo" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=46;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#ffffff;strokeColor=#6c8ebf;" value="&lt;i&gt;«part of 2.0»&lt;/i&gt;&lt;br&gt;&lt;b&gt;YoloAdapter&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="1010" y="875" width="400" height="142" as="geometry" />
+                </mxCell>
+                <mxCell id="yolo-a" parent="yolo" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="- config: ModelConfig&lt;br&gt;&lt;i&gt;resize, decode outputs, NMS&lt;/i&gt;" vertex="1">
+                    <mxGeometry y="46" width="400" height="44" as="geometry" />
+                </mxCell>
+                <mxCell id="yolo-l" parent="yolo" vertex="1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;html=1;">
+                    <mxGeometry y="90" width="400" height="8" as="geometry" />
+                </mxCell>
+                <mxCell id="yolo-m" parent="yolo" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="+ preprocess(frames): ndarray&lt;br&gt;+ postprocess(outputs, frames): list[list[Detection]]" vertex="1">
+                    <mxGeometry y="98" width="400" height="44" as="geometry" />
+                </mxCell>
+                <mxCell id="bytetrack" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=46;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#ffffff;strokeColor=#6c8ebf;" value="&lt;i&gt;«part of 3.0»&lt;/i&gt;&lt;br&gt;&lt;b&gt;ByteTrack&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="1500" y="609" width="440" height="108" as="geometry" />
+                </mxCell>
+                <mxCell id="bytetrack-a" parent="bytetrack" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="&lt;i&gt;standalone, not from the training framework&lt;/i&gt;" vertex="1">
+                    <mxGeometry y="46" width="440" height="27" as="geometry" />
+                </mxCell>
+                <mxCell id="bytetrack-l" parent="bytetrack" vertex="1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;html=1;">
+                    <mxGeometry y="73" width="440" height="8" as="geometry" />
+                </mxCell>
+                <mxCell id="bytetrack-m" parent="bytetrack" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="+ update(detections: list[Detection]): list[TrackedObject]" vertex="1">
+                    <mxGeometry y="81" width="440" height="27" as="geometry" />
+                </mxCell>
+                <mxCell id="mapper" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=46;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;i&gt;«4.1 Map to Regions»&lt;/i&gt;&lt;br&gt;&lt;b&gt;RegionMapper&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="2500" y="609" width="350" height="142" as="geometry" />
+                </mxCell>
+                <mxCell id="mapper-a" parent="mapper" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="- rois: list[ROI]&lt;br&gt;- last_positions: dict[track_id, (x, y)]&lt;br&gt;- entered_at: dict[(track_id, roi_id), float]" vertex="1">
+                    <mxGeometry y="46" width="350" height="61" as="geometry" />
+                </mxCell>
+                <mxCell id="mapper-l" parent="mapper" vertex="1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;html=1;">
+                    <mxGeometry y="107" width="350" height="8" as="geometry" />
+                </mxCell>
+                <mxCell id="mapper-m" parent="mapper" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="+ map(packet: FramePacket): RegionFacts" vertex="1">
+                    <mxGeometry y="115" width="350" height="27" as="geometry" />
+                </mxCell>
+                <mxCell id="usecase" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=46;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#ffffff;strokeColor=#6c8ebf;" value="&lt;i&gt;«interface, part of 4.0»&lt;/i&gt;&lt;br&gt;&lt;b&gt;UseCase&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="2010" y="609" width="420" height="108" as="geometry" />
+                </mxCell>
+                <mxCell id="usecase-a" parent="usecase" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="+ requires_tracking: bool" vertex="1">
+                    <mxGeometry y="46" width="420" height="27" as="geometry" />
+                </mxCell>
+                <mxCell id="usecase-l" parent="usecase" vertex="1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;html=1;">
+                    <mxGeometry y="73" width="420" height="8" as="geometry" />
+                </mxCell>
+                <mxCell id="usecase-m" parent="usecase" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="+ process(facts: RegionFacts, frame: Frame): list[Event]" vertex="1">
+                    <mxGeometry y="81" width="420" height="27" as="geometry" />
+                </mxCell>
+                <mxCell id="counter" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=46;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;i&gt;«4.2 Count People»&lt;/i&gt;&lt;br&gt;&lt;b&gt;PeopleCounter&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="1685" y="875" width="320" height="108" as="geometry" />
+                </mxCell>
+                <mxCell id="counter-a" parent="counter" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="- counts: dict[roi_id, (entries, exits)]" vertex="1">
+                    <mxGeometry y="46" width="320" height="27" as="geometry" />
+                </mxCell>
+                <mxCell id="counter-l" parent="counter" vertex="1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;html=1;">
+                    <mxGeometry y="73" width="320" height="8" as="geometry" />
+                </mxCell>
+                <mxCell id="counter-m" parent="counter" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="+ process(facts, frame): list[Event]" vertex="1">
+                    <mxGeometry y="81" width="320" height="27" as="geometry" />
+                </mxCell>
+                <mxCell id="heatmap" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=46;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;i&gt;«4.3 Build Heatmap»&lt;/i&gt;&lt;br&gt;&lt;b&gt;HeatmapBuilder&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="2075" y="875" width="290" height="125" as="geometry" />
+                </mxCell>
+                <mxCell id="heatmap-a" parent="heatmap" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="- grid: ndarray&lt;br&gt;- snapshot_every_s: float" vertex="1">
+                    <mxGeometry y="46" width="290" height="44" as="geometry" />
+                </mxCell>
+                <mxCell id="heatmap-l" parent="heatmap" vertex="1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;html=1;">
+                    <mxGeometry y="90" width="290" height="8" as="geometry" />
+                </mxCell>
+                <mxCell id="heatmap-m" parent="heatmap" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="+ process(facts, frame): list[Event]" vertex="1">
+                    <mxGeometry y="98" width="290" height="27" as="geometry" />
+                </mxCell>
+                <mxCell id="intrusion" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=46;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;i&gt;«4.4 Detect Intrusions»&lt;/i&gt;&lt;br&gt;&lt;b&gt;IntrusionDetector&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="2435" y="875" width="290" height="125" as="geometry" />
+                </mxCell>
+                <mxCell id="intrusion-a" parent="intrusion" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="- restricted_roi_ids: list[str]&lt;br&gt;- max_dwell_s: float | None" vertex="1">
+                    <mxGeometry y="46" width="290" height="44" as="geometry" />
+                </mxCell>
+                <mxCell id="intrusion-l" parent="intrusion" vertex="1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;html=1;">
+                    <mxGeometry y="90" width="290" height="8" as="geometry" />
+                </mxCell>
+                <mxCell id="intrusion-m" parent="intrusion" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="+ process(facts, frame): list[Event]" vertex="1">
+                    <mxGeometry y="98" width="290" height="27" as="geometry" />
+                </mxCell>
+                <mxCell id="config_loader" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=46;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;i&gt;«5.0 Manage Configuration»&lt;/i&gt;&lt;br&gt;&lt;b&gt;ConfigLoader&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="40" y="609" width="300" height="176" as="geometry" />
+                </mxCell>
+                <mxCell id="config_loader-a" parent="config_loader" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="&lt;i&gt;cameras are listed in faistream.yaml;&lt;/i&gt;&lt;br&gt;&lt;i&gt;this loads ROIs, use cases and model&lt;/i&gt;&lt;br&gt;&lt;i&gt;rejects crossing or dwell use cases&lt;/i&gt;&lt;br&gt;&lt;i&gt;on cameras with tracking off&lt;/i&gt;" vertex="1">
+                    <mxGeometry y="46" width="300" height="78" as="geometry" />
+                </mxCell>
+                <mxCell id="config_loader-l" parent="config_loader" vertex="1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;html=1;">
+                    <mxGeometry y="124" width="300" height="8" as="geometry" />
+                </mxCell>
+                <mxCell id="config_loader-m" parent="config_loader" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="+ load(path: str): AppConfig&lt;br&gt;- validate(config: AppConfig)" vertex="1">
+                    <mxGeometry y="132" width="300" height="44" as="geometry" />
+                </mxCell>
+                <mxCell id="appconfig" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=46;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;i&gt;«D2 Configuration, CBS part»&lt;/i&gt;&lt;br&gt;&lt;b&gt;AppConfig&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="40" y="875" width="280" height="90" as="geometry" />
+                </mxCell>
+                <mxCell id="appconfig-a" parent="appconfig" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="&lt;i&gt;read by 2.0 and 4.0 at startup&lt;/i&gt;&lt;br&gt;&lt;i&gt;fields: see the Data &amp;amp; Config page&lt;/i&gt;" vertex="1">
+                    <mxGeometry y="46" width="280" height="44" as="geometry" />
+                </mxCell>
+                <mxCell id="classes-e0" parent="1" edge="1" source="detector" target="faistream" style="endArrow=open;endFill=0;endSize=10;html=1;rounded=0;fontSize=11;labelBackgroundColor=default;edgeStyle=none;" value="recv(timeout=0) per camera">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="classes-e1" parent="1" edge="1" source="detector" target="metrics" style="endArrow=open;endFill=0;endSize=10;dashed=1;html=1;rounded=0;fontSize=11;labelBackgroundColor=default;edgeStyle=none;" value="inference latency, skipped by 2.0">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="classes-e2" parent="1" edge="1" source="faistream" target="metrics" style="endArrow=open;endFill=0;endSize=10;dashed=1;html=1;rounded=0;fontSize=11;labelBackgroundColor=default;edgeStyle=none;" value="stream metrics">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="classes-e3" parent="1" edge="1" source="health" target="metrics" style="endArrow=open;endFill=0;endSize=10;dashed=1;html=1;rounded=0;fontSize=11;labelBackgroundColor=default;edgeStyle=none;" value="reads">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="classes-e4" parent="1" edge="1" source="detector" target="engine" style="endArrow=open;endFill=0;endSize=10;html=1;rounded=0;fontSize=11;labelBackgroundColor=default;edgeStyle=none;" value="">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="classes-e5" parent="1" edge="1" source="detector" target="adapter" style="endArrow=open;endFill=0;endSize=10;html=1;rounded=0;fontSize=11;labelBackgroundColor=default;edgeStyle=none;" value="">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="classes-e6" parent="1" edge="1" source="yolo" target="adapter" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;rounded=0;fontSize=11;labelBackgroundColor=default;edgeStyle=none;" value="">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="classes-e7" parent="1" edge="1" source="tracker" target="bytetrack" style="startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endFill=0;endSize=10;html=1;rounded=0;fontSize=11;labelBackgroundColor=default;edgeStyle=none;" value="1 per camera">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="classes-e8" parent="1" edge="1" source="runner" target="mapper" style="startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endFill=0;endSize=10;html=1;rounded=0;fontSize=11;labelBackgroundColor=default;edgeStyle=none;" value="1 per camera">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="classes-e9" parent="1" edge="1" source="runner" target="usecase" style="endArrow=open;endFill=0;endSize=10;html=1;rounded=0;fontSize=11;labelBackgroundColor=default;edgeStyle=none;" value="0..* per camera">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="classes-e10" parent="1" edge="1" source="runner" target="events" style="endArrow=open;endFill=0;endSize=10;html=1;rounded=0;fontSize=11;labelBackgroundColor=default;edgeStyle=none;" value="write(events)">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="classes-e11" parent="1" edge="1" source="dashboard" target="events" style="endArrow=open;endFill=0;endSize=10;dashed=1;html=1;rounded=0;fontSize=11;labelBackgroundColor=default;edgeStyle=none;" value="reads">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="classes-e12" parent="1" edge="1" source="counter" target="usecase" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;rounded=0;fontSize=11;labelBackgroundColor=default;edgeStyle=none;" value="">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="classes-e13" parent="1" edge="1" source="heatmap" target="usecase" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;rounded=0;fontSize=11;labelBackgroundColor=default;edgeStyle=none;" value="">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="classes-e14" parent="1" edge="1" source="intrusion" target="usecase" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;rounded=0;fontSize=11;labelBackgroundColor=default;edgeStyle=none;" value="">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="classes-e15" parent="1" edge="1" source="config_loader" target="appconfig" style="endArrow=open;endFill=0;endSize=10;dashed=1;html=1;rounded=0;fontSize=11;labelBackgroundColor=default;edgeStyle=none;" value="creates">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="data" name="Data &amp; Config">
+        <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+            <root>
+                <mxCell id="0" />
+                <mxCell id="1" parent="0" />
+                <mxCell id="title2" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontStyle=1;" value="UML class diagram: data and configuration" vertex="1">
+                    <mxGeometry x="40" y="20" width="600" height="30" as="geometry" />
+                </mxCell>
+                <mxCell id="legend2" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;" value="&lt;span style=&quot;background-color:#e1d5e7;border:1px solid #9673a6;&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&amp;nbsp;data passed between processes (DFD flows)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;span style=&quot;background-color:#fff2cc;border:1px solid #d6b656;&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&amp;nbsp;D2 Configuration (loaded from config files)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Diamond: contains" vertex="1">
+                    <mxGeometry x="40" y="50" width="1000" height="24" as="geometry" />
+                </mxCell>
+                <mxCell id="sec_a" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontStyle=1;" value="Data passed between processes" vertex="1">
+                    <mxGeometry x="40" y="80" width="400" height="24" as="geometry" />
+                </mxCell>
+                <mxCell id="sec_c" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontStyle=1;" value="Configuration (D2)" vertex="1">
+                    <mxGeometry x="40" y="576" width="400" height="24" as="geometry" />
+                </mxCell>
+                <mxCell id="frame" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=46;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;i&gt;«frames + metadata, from D1 (faistream)»&lt;/i&gt;&lt;br&gt;&lt;b&gt;Frame&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="40" y="110" width="370" height="158" as="geometry" />
+                </mxCell>
+                <mxCell id="frame-a" parent="frame" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="+ camera_id: str&lt;br&gt;+ image: ndarray&lt;br&gt;+ seq: int  &lt;i&gt;(gaps mean skipped frames)&lt;/i&gt;&lt;br&gt;+ epoch: int  &lt;i&gt;(changes when the stream restarts)&lt;/i&gt;&lt;br&gt;+ timestamp_ns: int  &lt;i&gt;(capture time)&lt;/i&gt;&lt;br&gt;&lt;i&gt;faistream.Frame plus camera_id&lt;/i&gt;" vertex="1">
+                    <mxGeometry y="46" width="370" height="112" as="geometry" />
+                </mxCell>
+                <mxCell id="packet" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=46;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;i&gt;«a frame and its results, 2.0 to 4.0»&lt;/i&gt;&lt;br&gt;&lt;b&gt;FramePacket&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="480" y="110" width="300" height="107" as="geometry" />
+                </mxCell>
+                <mxCell id="packet-a" parent="packet" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="+ frame: Frame&lt;br&gt;+ detections: list[Detection]&lt;br&gt;+ objects: list[TrackedObject]" vertex="1">
+                    <mxGeometry y="46" width="300" height="61" as="geometry" />
+                </mxCell>
+                <mxCell id="tracked" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=46;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;i&gt;«tracked objects, 3.0 to 4.0»&lt;/i&gt;&lt;br&gt;&lt;b&gt;TrackedObject&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="850" y="110" width="270" height="107" as="geometry" />
+                </mxCell>
+                <mxCell id="tracked-a" parent="tracked" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="+ detection: Detection&lt;br&gt;+ track_id: int | None&lt;br&gt;&lt;i&gt;None if the camera has no tracker&lt;/i&gt;" vertex="1">
+                    <mxGeometry y="46" width="270" height="61" as="geometry" />
+                </mxCell>
+                <mxCell id="detection" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=46;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;i&gt;«detections, 2.0 to 3.0»&lt;/i&gt;&lt;br&gt;&lt;b&gt;Detection&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="850" y="358" width="210" height="107" as="geometry" />
+                </mxCell>
+                <mxCell id="detection-a" parent="detection" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="+ bbox: (x1, y1, x2, y2)&lt;br&gt;+ label: str&lt;br&gt;+ confidence: float" vertex="1">
+                    <mxGeometry y="46" width="210" height="61" as="geometry" />
+                </mxCell>
+                <mxCell id="facts" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=46;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;i&gt;«4.1 to 4.2, 4.3, 4.4»&lt;/i&gt;&lt;br&gt;&lt;b&gt;RegionFacts&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="1190" y="110" width="370" height="124" as="geometry" />
+                </mxCell>
+                <mxCell id="facts-a" parent="facts" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="+ crossings: list[(track_id, roi_id, direction)]&lt;br&gt;+ occupancy: dict[roi_id, int]&lt;br&gt;+ foot_positions: list[(x, y)]&lt;br&gt;+ memberships: list[(track_id, roi_id, dwell_s)]" vertex="1">
+                    <mxGeometry y="46" width="370" height="78" as="geometry" />
+                </mxCell>
+                <mxCell id="event" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=46;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;i&gt;«events &amp;amp; aggregates, 4.0 to D3»&lt;/i&gt;&lt;br&gt;&lt;b&gt;Event&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="1190" y="358" width="430" height="158" as="geometry" />
+                </mxCell>
+                <mxCell id="event-a" parent="event" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="+ type: str  &lt;i&gt;(entry, exit, occupancy, heatmap, intrusion)&lt;/i&gt;&lt;br&gt;+ camera_id: str&lt;br&gt;+ roi_id: str | None&lt;br&gt;+ track_id: int | None&lt;br&gt;+ timestamp: float&lt;br&gt;+ data: dict" vertex="1">
+                    <mxGeometry y="46" width="430" height="112" as="geometry" />
+                </mxCell>
+                <mxCell id="app" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=46;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;i&gt;«D2 Configuration, CBS part»&lt;/i&gt;&lt;br&gt;&lt;b&gt;AppConfig&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="40" y="626" width="240" height="90" as="geometry" />
+                </mxCell>
+                <mxCell id="app-a" parent="app" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="+ cameras: list[CameraConfig]&lt;br&gt;+ model: ModelConfig" vertex="1">
+                    <mxGeometry y="46" width="240" height="44" as="geometry" />
+                </mxCell>
+                <mxCell id="camera" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;b&gt;CameraConfig&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="350" y="626" width="290" height="125" as="geometry" />
+                </mxCell>
+                <mxCell id="camera-a" parent="camera" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="+ name: str  &lt;i&gt;(faistream stream name)&lt;/i&gt;&lt;br&gt;+ tracking: bool&lt;br&gt;+ rois: list[ROI]&lt;br&gt;+ use_cases: list[UseCaseConfig]&lt;br&gt;&lt;i&gt;source and login: faistream.yaml&lt;/i&gt;" vertex="1">
+                    <mxGeometry y="30" width="290" height="95" as="geometry" />
+                </mxCell>
+                <mxCell id="model" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;b&gt;ModelConfig&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="40" y="841" width="210" height="108" as="geometry" />
+                </mxCell>
+                <mxCell id="model-a" parent="model" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="+ path: str  &lt;i&gt;(ONNX file)&lt;/i&gt;&lt;br&gt;+ input_size: (w, h)&lt;br&gt;+ labels: list[str]&lt;br&gt;+ conf_threshold: float" vertex="1">
+                    <mxGeometry y="30" width="210" height="78" as="geometry" />
+                </mxCell>
+                <mxCell id="roi" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;b&gt;ROI&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="710" y="626" width="200" height="91" as="geometry" />
+                </mxCell>
+                <mxCell id="roi-a" parent="roi" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="+ roi_id: str&lt;br&gt;+ kind: &quot;zone&quot; | &quot;line&quot;&lt;br&gt;+ points: list[(x, y)]" vertex="1">
+                    <mxGeometry y="30" width="200" height="61" as="geometry" />
+                </mxCell>
+                <mxCell id="ucconfig" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontSize=12;swimlaneFillColor=default;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;b&gt;UseCaseConfig&lt;/b&gt;" vertex="1">
+                    <mxGeometry x="710" y="841" width="380" height="91" as="geometry" />
+                </mxCell>
+                <mxCell id="ucconfig-a" parent="ucconfig" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=12;" value="+ name: str  &lt;i&gt;(people_counting, heatmap, intrusion)&lt;/i&gt;&lt;br&gt;+ roi_ids: list[str]&lt;br&gt;+ params: dict  &lt;i&gt;(for example max_dwell_s)&lt;/i&gt;" vertex="1">
+                    <mxGeometry y="30" width="380" height="61" as="geometry" />
+                </mxCell>
+                <mxCell id="data-e0" parent="1" edge="1" source="packet" target="frame" style="startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endFill=0;endSize=10;html=1;rounded=0;fontSize=11;labelBackgroundColor=default;edgeStyle=none;" value="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="data-e1" parent="1" edge="1" source="packet" target="tracked" style="startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endFill=0;endSize=10;html=1;rounded=0;fontSize=11;labelBackgroundColor=default;edgeStyle=none;" value="0..*">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="data-e2" parent="1" edge="1" source="packet" target="detection" style="startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endFill=0;endSize=10;html=1;rounded=0;fontSize=11;labelBackgroundColor=default;edgeStyle=none;" value="0..*">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="data-e3" parent="1" edge="1" source="tracked" target="detection" style="startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endFill=0;endSize=10;html=1;rounded=0;fontSize=11;labelBackgroundColor=default;edgeStyle=none;" value="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="data-e4" parent="1" edge="1" source="app" target="camera" style="startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endFill=0;endSize=10;html=1;rounded=0;fontSize=11;labelBackgroundColor=default;edgeStyle=none;" value="1..*">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="data-e5" parent="1" edge="1" source="app" target="model" style="startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endFill=0;endSize=10;html=1;rounded=0;fontSize=11;labelBackgroundColor=default;edgeStyle=none;" value="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="data-e6" parent="1" edge="1" source="camera" target="roi" style="startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endFill=0;endSize=10;html=1;rounded=0;fontSize=11;labelBackgroundColor=default;edgeStyle=none;" value="0..*">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="data-e7" parent="1" edge="1" source="camera" target="ucconfig" style="startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endFill=0;endSize=10;html=1;rounded=0;fontSize=11;labelBackgroundColor=default;edgeStyle=none;" value="0..*">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="data-e8" parent="1" edge="1" source="ucconfig" target="roi" style="endArrow=open;endFill=0;endSize=10;dashed=1;html=1;rounded=0;fontSize=11;labelBackgroundColor=default;edgeStyle=none;" value="roi_ids">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
