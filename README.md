@@ -173,3 +173,7 @@ Additional use cases and advanced GPU optimization techniques will be introduced
 Build a reusable Computer Vision platform rather than a collection of independent AI scripts.
 
 The primary focus is on system architecture, efficient video processing, resource management, and extensibility.
+
+## Contributing
+
+See [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) for how issues are written, started and closed.
