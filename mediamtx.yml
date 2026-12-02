@@ -1,0 +1,7 @@
+# Stream paths
+paths:
+  all:
+    runOnDemand: >
+      ffmpeg -re -stream_loop -1 -i /videos/$MTX_PATH.mp4
+      -c copy -rtsp_transport tcp -f rtsp rtsp://localhost:$RTSP_PORT/$MTX_PATH
+    runOnDemandRestart: yes

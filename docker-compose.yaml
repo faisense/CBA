@@ -1,0 +1,19 @@
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:1-ffmpeg
+    container_name: mediamtx
+    restart: unless-stopped
+    ports:
+ # RTSP (TCP)
+      - "8554:8554"
+    environment:
+      - MTX_RTSP=yes
+      - MTX_RTSPTRANSPORTS=tcp
+      # Disable all other protocols
+      - MTX_WEBRTC=no
+      - MTX_RTMP=no
+      - MTX_HLS=no
+      - MTX_SRT=no
+    volumes:
+      - ./mediamtx.yml:/mediamtx.yml:ro
+      - ./videos:/videos:ro
